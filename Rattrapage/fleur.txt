@@ -1,0 +1,19 @@
+Petit exercice d’échauffement
+Une fleur est définie par
+
+    son nom,
+    sa couleur,
+    un tableau comparatif de son prix chez 3 commerçants sélectionnés.
+
+Un bouquet de fleurs est défini par
+
+    le nombre de fleurs qu’il contient,
+    un tableau de fleurs.
+
+    Définir une constante CHMAX ayant pour valeur 50 qui sera utilisée comme taille maximale des chaînes de caractères.
+    Définir les structures de données fleur et bouquet_fleurs permettant de stocker toutes les informations concernant une fleur et un bouquet de fleurs.
+    Écrire un sous-programme saisir_fleur permettant de saisir toutes les informations relatives à une fleur. Attention on recommencera la saisie tant que les données de prix ne sont pas strictement positives.
+    Écrire un sous-programme saisir_bouquet_fleurs permettant de saisir toutes les informations relatives à un bouquet de fleurs. On utilisera pour cela le sous-programme de la question 3.
+    Afin d’effectuer des comparaisons tarifaires entre les 3 commerçants sélectionnés, on souhaite connaître pour un bouquet de fleurs, le prix total de toutes les fleurs chez chacun des 3 commerçants. Écrire en langage C/C++ un seul sous-programme prix_bouquet_fleurs permettant d’extraire ces 3 informations. On s’assurera de ne parcourir qu’une seule fois le tableau de fleurs.
+    Écrire un sous-programme affiche_fleurs_rouges permettant d’afficher le nom de toutes les fleurs de couleur rouge d'un bouquet de fleurs.
+    Écrire le programme principal permettant de remplir un tableau avec les caractéristiques de 5 fleurs, d’afficher le nom de toutes les fleurs rouges de ce bouquet et d’afficher le numéro du commerçant le moins cher des 3 pour ce bouquet.
