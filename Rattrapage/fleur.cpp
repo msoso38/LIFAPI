@@ -44,9 +44,7 @@ void saisir_bouquet_fleurs(struct bouquet_fleurs & bf){
     if(nb_fleur>0){
         bf.nb_fleur = nb_fleur;
         for(int i =0; i<nb_fleur; i++){
-            struct fleur f;
-            saisir_fleur(f);
-            f = bf.bouquet[i];
+            saisir_fleur(bf.bouquet[i]);
         }
 
     }else{
@@ -54,13 +52,28 @@ void saisir_bouquet_fleurs(struct bouquet_fleurs & bf){
     }
 }
 
-void prix_bouquet_fleurs(){
-    
+void prix_bouquet_fleurs(struct bouquet_fleurs bf, float prix_total[NBC] = {}){
+    for(int i =0; i < bf.nb_fleur; i++){
+        for(int j = 0; j < NBC; j++){
+            prix_total[j] = prix_total[j] + bf.bouquet[i].compar_prix[j]; 
+        }
+    }
+}
+
+void affiche_fleurs_rouges(struct bouquet_fleurs bf){
+    for(int i=0; i<bf.nb_fleur; i++){
+        if(bf.bouquet[i].couleur[0] == 'r'){
+            cout << bf.bouquet[i].nom[0];
+        }
+    }
 }
 
 int main(void){
+    float prix_total[NBC] = {};
     struct bouquet_fleurs bouquet;
     saisir_bouquet_fleurs(bouquet);
-    cout << bouquet.nb_fleur << endl;
+    prix_bouquet_fleurs(bouquet, prix_total);
+    cout << bouquet.nb_fleur << ' ' << bouquet.bouquet[0].nom[0] << endl;
+    cout << prix_total[0];
     return 0;
 }
