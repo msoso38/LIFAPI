@@ -3,6 +3,7 @@ using namespace std;
 const int CHMAX = 50;
 const int NBC = 3;
 const int BOUQUETMAX = 70;
+const int PRIXMAX = 100000;
 
 struct fleur{
     char nom[CHMAX];
@@ -68,12 +69,22 @@ void affiche_fleurs_rouges(struct bouquet_fleurs bf){
     }
 }
 
+void compare_prix(float prix_total[NBC]){
+    int indiceMin = 0;
+    for(int i=1;i<NBC;i++) {
+        if (prix_total[i] < prix_total[indiceMin]) {
+            indiceMin = i;
+        }
+    }
+    cout << "Le fleuriste le moins cher est le numéro : " << indiceMin << " et coute : " << prix_total[indiceMin] << " euros." << endl;
+}
+
 int main(void){
     float prix_total[NBC] = {};
     struct bouquet_fleurs bouquet;
     saisir_bouquet_fleurs(bouquet);
     prix_bouquet_fleurs(bouquet, prix_total);
-    cout << bouquet.nb_fleur << ' ' << bouquet.bouquet[0].nom[0] << endl;
-    cout << prix_total[0];
+    affiche_fleurs_rouges(bouquet);
+    compare_prix(prix_total);
     return 0;
 }
