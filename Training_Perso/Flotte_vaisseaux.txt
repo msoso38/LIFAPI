@@ -1,0 +1,57 @@
+Gestion d'une flotte de vaisseaux spatiaux
+
+Un vaisseau est défini par
+
+    son numéro d'identification (entier),
+
+    sa catégorie (1 : chasseur, 2 : croiseur, 3 : cargo),
+
+    ses points de coque actuels (entier),
+
+    sa capacité de bouclier maximale (entier),
+
+    un tableau contenant la puissance de ses 3 réacteurs.
+
+Une flotte est définie par
+
+    le nombre de vaisseaux qu'elle contient,
+
+    un tableau de vaisseaux.
+
+    Définir une constante MAXVAISSEAUX ayant pour valeur 25.
+
+    Définir les structures de données vaisseau et flotte permettant de stocker toutes les informations concernant un vaisseau et une flotte.
+
+    Écrire un sous-programme poussee_totale qui calcule et retourne la poussée totale d'un vaisseau (la somme de la puissance de ses 3 réacteurs).
+
+    Écrire un sous-programme saisir_vaisseau permettant de saisir toutes les informations relatives à un vaisseau. On s'assurera que la catégorie est bien comprise entre 1 et 3, que les points de coque sont strictement positifs, que le bouclier est positif ou nul, et que la puissance de chaque réacteur est comprise entre 0 et 100.
+
+    Écrire un sous-programme generer_flotte qui remplit aléatoirement une flotte avec un nombre de vaisseaux saisi par l'utilisateur (compris entre 1 et MAXVAISSEAUX). Pour chaque vaisseau généré :
+
+        son identifiant sera 100 + i (où i est son indice),
+
+        sa catégorie sera tirée aléatoirement entre 1 et 3,
+
+        ses points de coque seront tirés entre 50 et 200,
+
+        son bouclier entre 0 et 100,
+
+        chacun de ses 3 réacteurs aura une puissance aléatoire entre 10 et 100.
+
+    Afin d'évaluer l'état opérationnel de la flotte, écrire en C/C++ un seul sous-programme bilan_flotte permettant d'extraire, en un seul parcours du tableau de vaisseaux :
+
+        la somme totale des points de coque de tous les vaisseaux de la flotte,
+
+        le nombre de vaisseaux de catégorie 2 (croiseurs),
+
+        l'indice dans le tableau du vaisseau ayant la plus faible poussée totale.
+
+    Écrire un sous-programme subir_attaque prenant en paramètre une flotte et une puissance d'impact (entier). L'attaque frappe chaque vaisseau de la flotte :
+
+        Le bouclier absorbe les dégâts en premier (il diminue de la valeur de l'impact, sans jamais devenir négatif).
+
+        Si l'impact dépasse la valeur du bouclier, le surplus de dégâts est retiré des points de coque.
+
+        Tout vaisseau dont les points de coque deviennent inférieurs ou égaux à 0 est détruit et doit être supprimé du tableau (les vaisseaux suivants doivent être décalés vers la gauche et le nombre total de vaisseaux de la flotte mis à jour).
+
+    Écrire le programme principal permettant de générer une flotte aléatoire, d'afficher son bilan initial, de lui faire subir des vagues d'attaques successives d'une puissance saisie par l'utilisateur tant qu'il reste au moins un vaisseau en vie dans la flotte, en affichant à chaque tour le nombre de vaisseaux survivants et l'identifiant du vaisseau survivant ayant la plus faible poussée totale.
