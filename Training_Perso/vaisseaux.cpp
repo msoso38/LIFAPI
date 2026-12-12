@@ -1,6 +1,5 @@
 
 #include <iostream>
-#include <string.h>
 #include <stdlib.h>
 #include <time.h>
 using namespace std;
@@ -77,13 +76,73 @@ void generer_flotte(struct flotte &fl){
     }
 }
 
-void bilan_flotte(){
+void bilan_flotte(flotte fl, int &total_pv, int &cat2, int &plus_faible_p){
+    total_pv = 0;
+    cat2 = 0;
+    plus_faible_p = 0;
+    int p_min = fl.tab[0].preac[0]+fl.tab[0].preac[1]+fl.tab[0].preac[2];
+    for(int i = 0; i<fl.nb; i++){
+        int ptot = 0;
+        total_pv = total_pv + fl.tab[i].pv;
+        if (fl.tab[i].category == 2) cat2++;
+        ptot = poussee_totale(fl.tab[i]);
+        if(ptot<p_min){plus_faible_p=i; p_min=ptot;}
+    }
+}
+
+void subir_attaque(flotte &fl, int impact){
+    int i = 0;
+    while (i < fl.nb){
+        if(fl.tab[i].shield_max_capacity>= impact){
+            fl.tab[i].shield_max_capacity = fl.tab[i].shield_max_capacity - impact;
+            i++;
+        } else if(fl.tab[i].pv > abs(fl.tab[i].shield_max_capacity - impact)){
+            fl.tab[i].pv = fl.tab[i].pv -  (impact - fl.tab[i].shield_max_capacity);
+            fl.tab[i].shield_max_capacity = 0;
+            i++;
+        } else {
+            for (int j = i; j < fl.nb - 1; j++){
+                fl.tab[j] = fl.tab[j + 1];
+            }
+            fl.nb--;
+        }
+    }
+}
+
+void attaquer(flotte &fl){
+    int compteur = 1;
+    while (fl.nb > 0)
+    {
+        int impact, a, b, c;
+        cout << "Vous êtes dans l'attaque n°" << compteur << endl;
+        cout << "Quelle puissance de feu envoyer : ";
+        cin >> impact;
+        if(impact > 0){
+            subir_attaque(fl, impact);
+            if (fl.nb > 0){
+                bilan_flotte(fl, a, b, c);
+                cout << "Il reste " << fl.nb << " vaisseau, l'identifiant de celui avec la plus petite poussée est : " << fl.tab[c].id << endl;
+            }
+            compteur++;
+        }else {
+            cout << "La puissance est négative, recomencer." << endl;
+        }
+    }
+    if(fl.nb == 0){
+        cout << "Bravo, vous avez détruit la flotte en " << compteur - 1 << " attaque." << endl;
+    } else {
+        cout << "Il y a eu une erreur dans le jeux, veuillez le relancer et reccomencer.";
+        abort();
+    }
     
 }
 
 int main(void){
     srand(time(NULL));
+    int total_pv, cat2, plus_faible_p;
     struct flotte fl;
     generer_flotte(fl);
-    cout << "La flotte a " << fl.nb << " vaisseau.";
+    bilan_flotte(fl, total_pv, cat2, plus_faible_p);
+    cout << "Bilan fl " << total_pv << ' ' << cat2 << ' ' << plus_faible_p << endl;
+    attaquer(fl);
 }
